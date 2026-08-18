@@ -11,12 +11,12 @@ import (
 
 func (s *Service) MarkExpiredCareTasks(ctx context.Context, now time.Time, limit int) (repository.ReconcileResult, error) {
 	repo, ok := s.repo.(interface {
-		MarkExpiredCareTasksUncareRounded(context.Context, time.Time, int) (repository.ReconcileResult, error)
+		MarkExpiredCareTasks(context.Context, time.Time, int) (repository.ReconcileResult, error)
 	})
 	if !ok {
 		return repository.ReconcileResult{}, fmt.Errorf("reconcile repository unavailable")
 	}
-	return repo.MarkExpiredCareTasksUncareRounded(ctx, now, limit)
+	return repo.MarkExpiredCareTasks(ctx, now, limit)
 }
 
 func (s *Service) SearchCareTasksAdvanced(ctx context.Context, request domain.SearchRequest) (repository.Page, error) {
